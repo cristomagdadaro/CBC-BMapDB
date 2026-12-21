@@ -34,35 +34,43 @@ describe('OrbitOverlay', () => {
     expect(wrapper.find('.animate-spin').exists()).toBe(true)
   })
 
-  it('renders orbiting icons and links for commodities', () => {
+  it('renders orbiting buttons for commodities and emits select on click', async () => {
     const wrapper = mount(OrbitOverlay, {
       props: { ...baseProps, loading: false, items, dataType: 'commodities' }
     })
-    const links = wrapper.findAll('a')
-    expect(links.length).toBe(items.length)
+    const buttons = wrapper.findAll('button')
+    expect(buttons.length).toBe(items.length)
 
-    links.forEach((a, idx) => {
-      expect(a.attributes('href')).toBe(`/projects/breedersmap/commodity/${items[idx].id}`)
-      const style = a.attributes('style') || ''
+    for (const [idx, button] of buttons.entries()) {
+      const style = button.attributes('style') || ''
       const { x, y } = getTranslateValues(style)
 
       expect(Math.hypot(x, y)).toBeCloseTo(baseProps.radius, 10)
       expect(style).toContain(`transition-delay: ${idx * 50}ms`)
 
-      const img = a.find('img')
+      const img = button.find('img')
       expect(img.attributes('src')).toBe(items[idx].image)
       expect(img.attributes('alt')).toBe(items[idx].label)
+
+      await button.trigger('click')
+    }
+
+    const emitted = wrapper.emitted('select')
+    expect(emitted).toHaveLength(items.length)
+    emitted?.forEach((payload, idx) => {
+      expect(payload[0]).toMatchObject({ id: items[idx].id, data_type: 'commodities' })
     })
   })
 
-  it('renders links for breeders when dataType=breeders', () => {
+  it('emits select with data_type=breeders when dataType=breeders', async () => {
     const wrapper = mount(OrbitOverlay, {
       props: { ...baseProps, loading: false, items, dataType: 'breeders' }
     })
-    const links = wrapper.findAll('a')
-    links.forEach((a, idx) => {
-      expect(a.attributes('href')).toBe(`/projects/breedersmap/breeder/${items[idx].id}`)
-    })
+    expect(wrapper.findAll('button')).toHaveLength(items.length)
+
+    await wrapper.findAll('button')[0].trigger('click')
+    const emitted = wrapper.emitted('select')
+    expect(emitted?.[0][0]).toMatchObject({ id: items[0].id, data_type: 'breeders' })
   })
 
   it('emits enter and close on hover', async () => {
