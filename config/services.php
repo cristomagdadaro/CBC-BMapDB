@@ -35,4 +35,13 @@ return [
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
+
+    // SproutAi chatbot widget (embed.js loader). Token prefers the standardized
+    // SPROUTAI_API_TOKEN name and falls back to the legacy LLM_API_KEY so no
+    // server-side .env change is required. Never call env() directly in views —
+    // it returns null once `php artisan config:cache` runs.
+    'sproutai' => [
+        'host' => env('SPROUTAI_HOST', 'https://onecbc.philrice.gov.ph/ai'),
+        'token' => env('SPROUTAI_API_TOKEN', env('LLM_API_KEY')),
+    ],
 ];
