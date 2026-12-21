@@ -16,7 +16,10 @@
         "postcss-selector-parser": "^7.1.6",
         "micromatch": "^4.0.8",
         "fast-glob": "^3.3.3",
-        "chokidar": "^4.0.3"
+        "chokidar": "^4.0.3",
+        "glob": "^15.0.9",
+        "minimatch": "^11.0.20",
+        "unzipper": "^0.12.5"
     },
     "devDependencies": {
         "@inertiajs/vue3": "^1.0.0",
@@ -37,6 +40,7 @@
         "vue": "^3.2.31"
     },
     "dependencies": {
+        "@lucide/vue": "^1.55.0",
         "axios": "^1.15.0",
         "chart.js": "^4.4.4",
         "chartjs-plugin-datalabels": "^2.2.0",
@@ -45,7 +49,6 @@
         "jspdf-autotable": "^5.0.2",
         "leaflet.heat": "^0.2.0",
         "leaflet.markercluster": "^1.5.3",
-        "@lucide/vue": "^1.55.0",
         "moment": "^2.30.1",
         "papaparse": "^5.4.1",
         "v-onboarding": "^2.8.2",
